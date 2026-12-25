@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهاداتي · Teacher Mona Alanazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,500;1,9..144,700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ============================================================
+   CERTIFICATES — one block per student.
+   class: "1/1", "1/2" or "1/3"
+   ============================================================ */
+const CERTIFICATES = [
+  { id: "MA-2026-001", name: "Yasmeen Hisham", ar: "ياسمين هشام", class: "1/1",
+    text: "In recognition of her outstanding commitment on the Madrasati platform: completing every task and activity and attending her English classes through the platform. Thank you for being a wonderful example to your classmates. Keep shining!",
+    date: "Thursday, 17 December 2026" },
+  { id: "MA-2026-002", name: "Sarah Alsubaie", ar: "سارة السبيعي", class: "كبيرات",
+    text: "In recognition of her outstanding achievement and excellence in English. Her hard work, dedication and love of learning make her a shining example to her classmates. Keep up the great work!",
+    date: "Sunday, 20 December 2026" },
+  { id: "MA-2026-003", name: "Wasan Aldaham", ar: "وسن الدهام", class: "1/3",
+    text: "In recognition of her excellence as a top-achieving student among First Secondary Grade students. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
+    date: "Sunday, 20 December 2026" },
+  { id: "MA-2026-004", name: "Malak Alshammari", ar: "ملاك الشمري", class: "1/2",
+    text: "In recognition of her continuous cooperation with her teacher and her outstanding commitment. Her helpful spirit and dedication make her a wonderful example to her classmates. Keep shining!",
+    date: "Monday, 21 December 2026" },
+  { id: "MA-2026-005", name: "Shamma Alharbi", ar: "شما الحربي", class: "كبيرات",
+    text: "In recognition of her excellent performance and outstanding achievement in English. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
+    date: "Tuesday, 22 December 2026" },
+  { id: "MA-2026-006", name: "Aljawhara Alsubaie", ar: "الجوهرة السبيعي", class: "كبيرات",
+    text: "In recognition of her excellent performance and outstanding achievement in English. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
+    date: "Tuesday, 22 December 2026" },
+];
+const CLASSES = ["1/1", "1/2", "1/3", "كبيرات"];
+</script>
+<style>
+:root{--bg:#1C1C1C;--ink:#262421;--cream:#F7F4EC;--yellow:#F0DE97;--lav:#C3BBEA;--peri:#8E95E6;--mint:#AEE0C0;--salmon:#E19A8E;--lime:#D9EF9C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);font-family:Tajawal,Inter,sans-serif;color:var(--ink);padding:28px 14px 48px;overflow-x:hidden}
+.blob{position:fixed;border:4px solid var(--ink);border-radius:50%;z-index:0}
+.b1{width:240px;height:240px;background:var(--lav);right:-90px;top:-90px}
+.b2{width:280px;height:280px;background:var(--peri);left:-110px;bottom:-120px}
+.panel{position:relative;z-index:1;max-width:760px;margin:0 auto;background:var(--cream);border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--yellow);padding:32px 26px;text-align:center;animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:6px 18px;box-shadow:4px 4px 0 var(--ink);font:700 15px Tajawal,sans-serif}
+h1{font:800 clamp(30px,6vw,44px)/1.15 Tajawal,sans-serif;margin:18px 0 6px}
+.sub{margin:0 0 22px;font-size:19px;color:#4a4640}
+.step{font:800 22px Tajawal,sans-serif;margin:22px 0 14px}
+.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{min-height:60px;min-width:120px;border:3px solid var(--ink);border-radius:16px;padding:0 24px;background:#fff;font:800 22px Tajawal,sans-serif;color:var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.on{background:var(--mint)}
+.cls{font-family:'Space Grotesk',sans-serif;direction:ltr}
+.c1{background:var(--lav)}.c2{background:var(--yellow)}.c3{background:var(--salmon)}.c4{background:var(--lime)}
+.empty{font-size:19px;color:#4a4640;padding:10px}
+.back{background:none;border:none;font:700 17px Tajawal,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer;margin-top:18px;min-height:44px}
+.viewer{position:relative;z-index:1;max-width:1180px;margin:28px auto 0;text-align:center}
+.stageWrap{margin:0 auto;overflow:hidden;border-radius:14px}
+#stage{width:1123px;height:794px;transform-origin:top left}
+.dl{margin-top:24px;min-height:64px;background:var(--mint);font-size:24px;padding:0 34px;display:inline-flex;align-items:center;gap:12px}
+.dl[disabled]{opacity:.6;cursor:wait}
+footer{position:relative;z-index:1;text-align:center;color:#cfc9bb;margin-top:26px;font-size:15px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.btn{transition:none}}
+
+/* ---------- certificate (English, LTR) ---------- */
+.cert{direction:ltr;width:1123px;height:794px;padding:28px;background:#1C1C1C;font-family:Inter,sans-serif;color:#262421;text-align:center}
+.card{position:relative;width:100%;height:100%;background:#F7F4EC;border:4px solid #262421;border-radius:22px;box-shadow:10px 10px 0 #F0DE97;overflow:hidden}
+.d{position:absolute;border:4px solid #262421}
+.inner{position:relative;height:100%;padding:38px 110px 56px;display:flex;flex-direction:column;align-items:center}
+.logo{height:72px;width:auto;margin-bottom:14px}
+.award{display:inline-flex;align-items:center;gap:10px;background:#F0DE97;border:3px solid #262421;border-radius:999px;padding:8px 22px;box-shadow:4px 4px 0 #262421;font:700 16px 'Space Grotesk',sans-serif;letter-spacing:.22em}
+.title{margin:20px 0 0;font:800 58px/1.02 Fraunces,serif;letter-spacing:-.01em}
+.presented{margin:26px 0 0;font:500 20px Inter,sans-serif;color:#4a4640}
+.nameWrap{margin-top:18px;position:relative;display:inline-block}
+.hl{position:absolute;left:-18px;right:-18px;bottom:6px;height:30px;background:#C3BBEA;border-radius:8px}
+.cname{position:relative;font:italic 700 76px/1.05 Fraunces,serif;white-space:nowrap}
+.ctext{margin:22px 0 0;max-width:700px;font:400 18px/1.5 Inter,sans-serif}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.sig{width:260px}
+.sigTop{padding-bottom:8px}
+.sigLbl{border-top:3px solid #262421;padding-top:8px;font:600 15px Inter,sans-serif;letter-spacing:.08em;color:#4a4640}
+.qrBox{background:#fff;border:4px solid #262421;border-radius:14px;box-shadow:5px 5px 0 #262421;padding:6px;line-height:0}
+.qrBox img{width:96px;height:96px;image-rendering:pixelated}
+.cid{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+
+<main class="panel" id="panel">
+  <span class="pill">شهادات الشكر والتقدير</span>
+  <h1>شهادتي</h1>
+  <p class="sub">اختاري فصلك ثم اسمك لتظهر شهادتك وتحمّليها</p>
+
+  <section id="stepClass">
+    <div class="step">١. اختاري فصلك</div>
+    <div class="grid" id="classGrid"></div>
+  </section>
+
+  <section id="stepName" class="hidden">
+    <div class="step">٢. اختاري اسمك <span class="cls" id="clsLabel"></span></div>
+    <div class="grid" id="nameGrid"></div>
+    <button class="back" id="backToClass">↩ تغيير الفصل</button>
+  </section>
+</main>
+
+<section class="viewer hidden" id="viewer" aria-live="polite">
+  <div class="stageWrap" id="stageWrap"><div id="stage"></div></div>
+  <button class="btn dl" id="dlBtn">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+    <span id="dlTxt">تحميل الشهادة PDF</span>
+  </button>
+  <div><button class="back" id="backToNames" style="color:#F7F4EC">↩ اختيار اسم آخر</button></div>
+</section>
+
+<footer>By Teacher Mona Alanazi</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VERIFY = 'https://aigeeksa-svg.github.io/verify/?id=';
+const star = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#262421" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg>';
+let current = null;
+
+function qrData(id){
+  const q = qrcode(0, 'M'); q.addData(VERIFY + id); q.make();
+  return q.createDataURL(8, 4);
+}
+
+function certHTML(c){
+  return `<div class="cert" id="certNode"><div class="card">
+    <div class="d" style="left:-60px;top:-60px;width:220px;height:220px;background:#C3BBEA;border-radius:50%"></div>
+    <div class="d" style="left:110px;top:34px;width:46px;height:46px;background:#AEE0C0;border-radius:12px;transform:rotate(14deg)"></div>
+    <div class="d" style="right:-120px;bottom:-130px;width:230px;height:230px;background:#8E95E6;border-radius:50%"></div>
+    <div class="d" style="right:70px;top:116px;width:34px;height:34px;background:#D9EF9C;border-radius:50%"></div>
+    <div class="d" style="right:56px;top:44px;width:120px;height:18px;background:#E19A8E;border-radius:999px"></div>
+    <div class="d" style="right:96px;top:76px;width:80px;height:18px;background:#AEE0C0;border-radius:999px"></div>
+    <div class="d" style="left:30px;bottom:210px;width:90px;height:18px;background:#F0DE97;border-radius:999px"></div>
+    <div class="inner">
+      <img class="logo" src="moe.png" alt="Ministry of Education">
+      <div class="award">${star} ENGLISH CLASS AWARD</div>
+      <div class="title">Certificate of Appreciation</div>
+      <div class="presented">This certificate is proudly presented to</div>
+      <div class="nameWrap"><div class="hl"></div><div class="cname">${esc(c.name)}</div></div>
+      <div class="ctext">${esc(c.text)}</div>
+      <div class="foot">
+        <div class="sig"><div class="sigTop" style="font:700 17px 'Space Grotesk',sans-serif;white-space:nowrap">${esc(c.date)}</div><div class="sigLbl">DATE</div></div>
+        <div><div class="qrBox"><img src="${qrData(c.id)}" alt="QR code to verify this certificate"></div><div class="cid">ID: ${esc(c.id)}</div></div>
+        <div class="sig"><div class="sigTop" style="font:italic 500 26px Fraunces,serif;padding-bottom:6px">Mona Alanazi</div><div class="sigLbl">ENGLISH TEACHER</div></div>
+      </div>
+    </div></div></div>`;
+}
+
+function fit(){
+  const wrap = $('#stageWrap'), stage = $('#stage');
+  const w = Math.min(wrap.parentElement.clientWidth, 1123);
+  const s = w / 1123;
+  stage.style.transform = `scale(${s})`;
+  wrap.style.width = w + 'px'; wrap.style.height = (794 * s) + 'px';
+}
+
+function showClasses(){
+  const colors = ['c1','c2','c3','c4'];
+  $('#classGrid').innerHTML = CLASSES.map((k,i) =>
+    `<button class="btn cls ${colors[i%4]}" data-cls="${k}">${k}</button>`).join('');
+  $('#classGrid').querySelectorAll('button').forEach(b => b.onclick = () => showNames(b.dataset.cls));
+}
+
+function showNames(cls){
+  $('#stepClass').classList.add('hidden');
+  $('#stepName').classList.remove('hidden');
+  $('#viewer').classList.add('hidden');
+  $('#clsLabel').textContent = '(' + cls + ')';
+  const list = CERTIFICATES.filter(c => c.class === cls);
+  $('#nameGrid').innerHTML = list.length
+    ? list.map(c => `<button class="btn" data-id="${c.id}" style="font-family:'Space Grotesk',Tajawal,sans-serif;direction:ltr">${esc(c.name)}</button>`).join('')
+    : '<div class="empty">لا توجد شهادات لهذا الفصل حتى الآن</div>';
+  $('#nameGrid').querySelectorAll('button').forEach(b => b.onclick = () => showCert(b.dataset.id, b));
+}
+
+function showCert(id, btn){
+  current = CERTIFICATES.find(c => c.id === id);
+  $('#nameGrid').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  $('#stage').innerHTML = certHTML(current);
+  $('#viewer').classList.remove('hidden');
+  fit();
+  $('#viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+async function download(){
+  if (!current) return;
+  const b = $('#dlBtn'); b.disabled = true; $('#dlTxt').textContent = 'جاري التجهيز...';
+  try {
+    await document.fonts.ready;
+    const canvas = await html2canvas($('#certNode'), {
+      scale: 2, useCORS: true, backgroundColor: '#1C1C1C',
+      onclone: (doc) => { doc.getElementById('stage').style.transform = 'none'; }
+    });
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 210);
+    pdf.save('Certificate - ' + current.name + '.pdf');
+  } catch (e) {
+    alert('تعذر التحميل، حاولي مرة ثانية');
+  }
+  b.disabled = false; $('#dlTxt').textContent = 'تحميل الشهادة PDF';
+}
+
+$('#backToClass').onclick = () => { $('#stepName').classList.add('hidden'); $('#stepClass').classList.remove('hidden'); $('#viewer').classList.add('hidden'); };
+$('#backToNames').onclick = () => { $('#viewer').classList.add('hidden'); $('#panel').scrollIntoView(); };
+$('#dlBtn').onclick = download;
+addEventListener('resize', () => { if (current) fit(); });
+showClasses();
+</script>
+</body>
+</html>
