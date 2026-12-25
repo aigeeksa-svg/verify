@@ -44,7 +44,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-007",
-  "name": "Alma Ali",
+  "name": "Alma Abdulwahid",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -58,14 +58,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-009",
-  "name": "Aya Mohammed",
+  "name": "Aya Amir",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-010",
-  "name": "Basma Saeed",
+  "name": "Basma Abed",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -121,7 +121,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-018",
-  "name": "Jana Hassan",
+  "name": "Jana Fikri",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -135,14 +135,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-020",
-  "name": "Jumana Mohammed",
+  "name": "Jumana Mujahid",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-021",
-  "name": "Khadija Abdulfattah",
+  "name": "Khadija Sharif",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -212,7 +212,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-031",
-  "name": "Rahaf Hassan",
+  "name": "Rahaf Salah",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -226,14 +226,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-033",
-  "name": "Rawan Mohammed",
+  "name": "Rawan Tariq",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-034",
-  "name": "Reem Younis",
+  "name": "Reem Talal",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -261,7 +261,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-038",
-  "name": "Taleen Sayed Ahmed",
+  "name": "Taleen Samer",
   "cls": "1/1",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -275,7 +275,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-040",
-  "name": "Layal Ahmed",
+  "name": "Layal Najmi",
   "cls": "1/2",
   "text": "In recognition of her academic excellence and outstanding achievement throughout the First Term. Her distinction, hard work and dedication make her a shining example to her classmates. Keep shining!",
   "date": "25 December 2026",
@@ -305,14 +305,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-044",
-  "name": "Basma Ahmed",
+  "name": "Basma Hafez",
   "cls": "1/2",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-045",
-  "name": "Bisan Midraj",
+  "name": "Bisan Mesfer",
   "cls": "1/2",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -368,7 +368,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-053",
-  "name": "Jana Ahmed",
+  "name": "Jana Mohammed",
   "cls": "1/2",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -417,14 +417,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-060",
-  "name": "Mennatallah Awad",
+  "name": "Mennatallah Mahmoud",
   "cls": "1/2",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-061",
-  "name": "Noor Saeed",
+  "name": "Noor Ali",
   "cls": "1/2",
   "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
   "date": "25 December 2026"
@@ -501,7 +501,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-072",
-  "name": "Afnan Mohammed",
+  "name": "Afnan Tariq",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
@@ -529,7 +529,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-076",
-  "name": "Alyasar Mahmoud",
+  "name": "Alyasar Mohammed",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
@@ -592,7 +592,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-085",
-  "name": "Haya Masoud",
+  "name": "Haya Adham",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
@@ -627,7 +627,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-090",
-  "name": "Lama Ahmed",
+  "name": "Lama Abubakr",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
@@ -655,14 +655,14 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-094",
-  "name": "Rana Jaafar",
+  "name": "Rana Ali",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
  },
  {
   "id": "MA-2026-095",
-  "name": "Remas Shanak",
+  "name": "Remas Khalid",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
@@ -725,7 +725,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-104",
-  "name": "Taleen Khalaf",
+  "name": "Taleen Jamal",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
