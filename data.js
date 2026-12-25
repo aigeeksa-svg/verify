@@ -736,5 +736,75 @@ const CERTIFICATES = [
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-106",
+  "name": "Aljazi Alnufaie",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-107",
+  "name": "Khazna Alshammari",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-108",
+  "name": "Munira Alotaibi",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-109",
+  "name": "Munira Alrumaih",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-110",
+  "name": "Rasmiya Alamri",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-111",
+  "name": "Saeeda Alqahtani",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-112",
+  "name": "Samira Alanazi",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-113",
+  "name": "Samira Alawi",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-114",
+  "name": "Shaikha Alshaibani",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
+ },
+ {
+  "id": "MA-2026-115",
+  "name": "Zaraa Alqarni",
+  "cls": "تعليم مستمر",
+  "text": "In recognition of her active engagement and participation in English classes throughout the First Term. Thank you for your effort and positive attitude. Keep shining!",
+  "date": "25 December 2026"
  }
 ];
