@@ -11,59 +11,7 @@
    CERTIFICATES — to add a new one, copy a block and change it.
    ============================================================ */
 </style>
-<script>
-const CERTIFICATES = [
-  {
-    id: "MA-2026-001",
-    name: "Yasmeen Hisham",
-    title: "Certificate of Appreciation",
-    reason: "Outstanding commitment on the Madrasati platform: completing every task and activity and attending English classes through the platform.",
-    date: "Thursday, 17 December 2026"
-  },
-  {
-    id: "MA-2026-002",
-    name: "Sarah Alsubaie",
-    title: "Certificate of Appreciation",
-    reason: "Outstanding achievement and excellence in English.",
-    date: "Sunday, 20 December 2026"
-  },
-  {
-    id: "MA-2026-003",
-    name: "Wasan Aldaham",
-    title: "Certificate of Appreciation",
-    reason: "Excellence as a top-achieving student among First Secondary Grade students.",
-    date: "Sunday, 20 December 2026"
-  },
-  {
-    id: "MA-2026-004",
-    name: "Malak Alshammari",
-    title: "Certificate of Appreciation",
-    reason: "Continuous cooperation with her teacher and outstanding commitment.",
-    date: "Monday, 21 December 2026"
-  },
-  {
-    id: "MA-2026-005",
-    name: "Shamma Alharbi",
-    title: "Certificate of Appreciation",
-    reason: "Excellent performance and outstanding achievement in English.",
-    date: "Tuesday, 22 December 2026"
-  },
-  {
-    id: "MA-2026-006",
-    name: "Aljawhara Alsubaie",
-    title: "Certificate of Appreciation",
-    reason: "Excellent performance and outstanding achievement in English.",
-    date: "Tuesday, 22 December 2026"
-  },
-  // {
-  //   id: "MA-2026-007",
-  //   name: "Student Name",
-  //   title: "Certificate of Appreciation",
-  //   reason: "Reason for the certificate.",
-  //   date: "January 2027"
-  // },
-];
-</script>
+<script src="data.js"></script>
 <style>
 :root{--bg:#1C1C1C;--ink:#262421;--cream:#F7F4EC;--yellow:#F0DE97;--lav:#C3BBEA;--peri:#8E95E6;--mint:#AEE0C0;--salmon:#E19A8E;--lime:#D9EF9C}
 *{box-sizing:border-box}
@@ -143,8 +91,8 @@ function verify(raw) {
       <div class="status">VALID CERTIFICATE</div>
       <div class="name">${esc(c.name)}</div>
       <div class="rows">
-        <div class="row"><b>CERTIFICATE</b><span>${esc(c.title)}</span></div>
-        <div class="row"><b>FOR</b><span>${esc(c.reason)}</span></div>
+        <div class="row"><b>CERTIFICATE</b><span>${esc(c.special?'Certificate of Excellence':'Certificate of Appreciation')}</span></div>
+        <div class="row"><b>FOR</b><span>${esc(c.text)}</span></div>
         <div class="row"><b>DATE</b><span>${esc(c.date)}</span></div>
         <div class="row"><b>ID</b><span>${esc(c.id)}</span></div>
       </div></div>`;
