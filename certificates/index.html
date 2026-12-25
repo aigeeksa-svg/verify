@@ -9,33 +9,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>
-/* ============================================================
-   CERTIFICATES — one block per student.
-   class: "1/1", "1/2" or "1/3"
-   ============================================================ */
-const CERTIFICATES = [
-  { id: "MA-2026-001", name: "Yasmeen Hisham", ar: "ياسمين هشام", class: "1/1",
-    text: "In recognition of her outstanding commitment on the Madrasati platform: completing every task and activity and attending her English classes through the platform. Thank you for being a wonderful example to your classmates. Keep shining!",
-    date: "Thursday, 17 December 2026" },
-  { id: "MA-2026-002", name: "Sarah Alsubaie", ar: "سارة السبيعي", class: "كبيرات",
-    text: "In recognition of her outstanding achievement and excellence in English. Her hard work, dedication and love of learning make her a shining example to her classmates. Keep up the great work!",
-    date: "Sunday, 20 December 2026" },
-  { id: "MA-2026-003", name: "Wasan Aldaham", ar: "وسن الدهام", class: "1/3",
-    text: "In recognition of her excellence as a top-achieving student among First Secondary Grade students. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
-    date: "Sunday, 20 December 2026" },
-  { id: "MA-2026-004", name: "Malak Alshammari", ar: "ملاك الشمري", class: "1/2",
-    text: "In recognition of her continuous cooperation with her teacher and her outstanding commitment. Her helpful spirit and dedication make her a wonderful example to her classmates. Keep shining!",
-    date: "Monday, 21 December 2026" },
-  { id: "MA-2026-005", name: "Shamma Alharbi", ar: "شما الحربي", class: "كبيرات",
-    text: "In recognition of her excellent performance and outstanding achievement in English. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
-    date: "Tuesday, 22 December 2026" },
-  { id: "MA-2026-006", name: "Aljawhara Alsubaie", ar: "الجوهرة السبيعي", class: "كبيرات",
-    text: "In recognition of her excellent performance and outstanding achievement in English. Her hard work, dedication and positive attitude make her a wonderful example to her classmates. Keep shining!",
-    date: "Tuesday, 22 December 2026" },
-];
-const CLASSES = ["1/1", "1/2", "1/3", "كبيرات"];
-</script>
+<script src="../data.js"></script>
+<script>const CLASSES = ["1/1", "1/2", "1/3", "تعليم مستمر"];</script>
 <style>
 :root{--bg:#1C1C1C;--ink:#262421;--cream:#F7F4EC;--yellow:#F0DE97;--lav:#C3BBEA;--peri:#8E95E6;--mint:#AEE0C0;--salmon:#E19A8E;--lime:#D9EF9C}
 *{box-sizing:border-box}
@@ -68,6 +43,12 @@ footer{position:relative;z-index:1;text-align:center;color:#cfc9bb;margin-top:26
 @media (prefers-reduced-motion:reduce){.panel{animation:none}.btn{transition:none}}
 
 /* ---------- certificate (English, LTR) ---------- */
+.cert.special .card{box-shadow:10px 10px 0 #E19A8E;border-width:5px}
+.cert.special .award{background:#E19A8E}
+.cert.special .hl{background:#F0DE97}
+.cert.special .card::before{content:"";position:absolute;inset:14px;border:2px dashed #262421;border-radius:14px;opacity:.35;pointer-events:none}
+.exTag{display:inline-block;margin-inline-start:8px;font-size:15px;background:var(--salmon);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;vertical-align:middle}
+
 .cert{direction:ltr;width:1123px;height:794px;padding:28px;background:#1C1C1C;font-family:Inter,sans-serif;color:#262421;text-align:center}
 .card{position:relative;width:100%;height:100%;background:#F7F4EC;border:4px solid #262421;border-radius:22px;box-shadow:10px 10px 0 #F0DE97;overflow:hidden}
 .d{position:absolute;border:4px solid #262421}
@@ -105,7 +86,7 @@ footer{position:relative;z-index:1;text-align:center;color:#cfc9bb;margin-top:26
 
   <section id="stepName" class="hidden">
     <div class="step">٢. اختاري اسمك <span class="cls" id="clsLabel"></span></div>
-    <div class="grid" id="nameGrid"></div>
+    <div class="grid" id="nameGrid" style="direction:ltr"></div>
     <button class="back" id="backToClass">↩ تغيير الفصل</button>
   </section>
 </main>
@@ -134,7 +115,8 @@ function qrData(id){
 }
 
 function certHTML(c){
-  return `<div class="cert" id="certNode"><div class="card">
+  const sp = !!c.special;
+  return `<div class="cert${sp?" special":""}" id="certNode"><div class="card">
     <div class="d" style="left:-60px;top:-60px;width:220px;height:220px;background:#C3BBEA;border-radius:50%"></div>
     <div class="d" style="left:110px;top:34px;width:46px;height:46px;background:#AEE0C0;border-radius:12px;transform:rotate(14deg)"></div>
     <div class="d" style="right:-120px;bottom:-130px;width:230px;height:230px;background:#8E95E6;border-radius:50%"></div>
@@ -144,8 +126,8 @@ function certHTML(c){
     <div class="d" style="left:30px;bottom:210px;width:90px;height:18px;background:#F0DE97;border-radius:999px"></div>
     <div class="inner">
       <img class="logo" src="moe.png" alt="Ministry of Education">
-      <div class="award">${star} ENGLISH CLASS AWARD</div>
-      <div class="title">Certificate of Appreciation</div>
+      <div class="award">${star} ${sp?"EXCELLENCE AWARD":"ENGLISH CLASS AWARD"}</div>
+      <div class="title">${sp?"Certificate of Excellence":"Certificate of Appreciation"}</div>
       <div class="presented">This certificate is proudly presented to</div>
       <div class="nameWrap"><div class="hl"></div><div class="cname">${esc(c.name)}</div></div>
       <div class="ctext">${esc(c.text)}</div>
@@ -177,9 +159,9 @@ function showNames(cls){
   $('#stepName').classList.remove('hidden');
   $('#viewer').classList.add('hidden');
   $('#clsLabel').textContent = '(' + cls + ')';
-  const list = CERTIFICATES.filter(c => c.class === cls);
+  const list = CERTIFICATES.filter(c => c.cls === cls).sort((a,b)=>a.name.localeCompare(b.name));
   $('#nameGrid').innerHTML = list.length
-    ? list.map(c => `<button class="btn" data-id="${c.id}" style="font-family:'Space Grotesk',Tajawal,sans-serif;direction:ltr">${esc(c.name)}</button>`).join('')
+    ? list.map(c => `<button class="btn" data-id="${c.id}" style="font-family:'Space Grotesk',Tajawal,sans-serif;direction:ltr;font-size:18px;min-height:52px;min-width:0;padding:0 18px">${esc(c.name)}${c.special?' ★':''}</button>`).join('')
     : '<div class="empty">لا توجد شهادات لهذا الفصل حتى الآن</div>';
   $('#nameGrid').querySelectorAll('button').forEach(b => b.onclick = () => showCert(b.dataset.id, b));
 }
@@ -190,6 +172,8 @@ function showCert(id, btn){
   $('#stage').innerHTML = certHTML(current);
   $('#viewer').classList.remove('hidden');
   fit();
+  const nm = document.querySelector('#certNode .cname'); let fs = 76;
+  while (nm.scrollWidth > 860 && fs > 44){ fs -= 2; nm.style.fontSize = fs + 'px'; }
   $('#viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
