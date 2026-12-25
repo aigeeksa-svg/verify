@@ -613,7 +613,7 @@ const CERTIFICATES = [
  },
  {
   "id": "MA-2026-088",
-  "name": "Jeda Alameri",
+  "name": "Jaida Alameri",
   "cls": "1/3",
   "text": "In recognition of her outstanding project, active engagement and excellence in English throughout the First Term. Thank you for your creativity and dedication. Keep shining!",
   "date": "25 December 2026"
