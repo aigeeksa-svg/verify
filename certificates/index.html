@@ -161,7 +161,7 @@ function showNames(cls){
   $('#clsLabel').textContent = '(' + cls + ')';
   const list = CERTIFICATES.filter(c => c.cls === cls).sort((a,b)=>a.name.localeCompare(b.name));
   $('#nameGrid').innerHTML = list.length
-    ? list.map(c => `<button class="btn" data-id="${c.id}" style="font-family:'Space Grotesk',Tajawal,sans-serif;direction:ltr;font-size:18px;min-height:52px;min-width:0;padding:0 18px">${esc(c.name)}${c.special?' ★':''}</button>`).join('')
+    ? list.map(c => `<button class="btn" data-id="${c.id}" style="font-family:'Space Grotesk',Tajawal,sans-serif;direction:ltr;font-size:18px;min-height:52px;min-width:0;padding:0 18px">${esc(c.name)}</button>`).join('')
     : '<div class="empty">لا توجد شهادات لهذا الفصل حتى الآن</div>';
   $('#nameGrid').querySelectorAll('button').forEach(b => b.onclick = () => showCert(b.dataset.id, b));
 }
